@@ -1,25 +1,21 @@
 package pcl.openprinter.network;
 
-import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.WorldServer;
+import net.minecraft.entity.player.EntityPlayerMP;
 
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
+import pcl.openprinter.items.FolderContainer;
+import pcl.openprinter.items.FolderInventory;
 
 public class GUIFolderMessageHandlerServer implements IMessageHandler<MessageGUIFolder, IMessage> {
 
     @Override
     public IMessage onMessage(MessageGUIFolder message, MessageContext ctx) {
-        PacketHandler.INSTANCE.sendToAll(message);
-        WorldServer targetWorld = null;
-        // net.minecraft.tileentity.TileEntity tileEntity = null;
-        WorldServer[] ws = MinecraftServer.getServer().worldServers;
-        for (WorldServer s : ws) {
-            if (s.provider.dimensionId == message.dim) {
-                targetWorld = s;
-                ctx.getServerHandler().playerEntity.getHeldItem().setStackDisplayName(message.folderName);
-            }
+        EntityPlayerMP player = ctx.getServerHandler().playerEntity;
+        if (player.openContainer instanceof FolderContainer
+                && message.folderName.length() <= FolderInventory.MAX_NAME_LENGTH) {
+            ((FolderContainer) player.openContainer).inventory.setInventoryName(message.folderName);
         }
         return null;
     }

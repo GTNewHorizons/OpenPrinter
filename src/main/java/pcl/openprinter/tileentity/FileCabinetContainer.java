@@ -26,6 +26,7 @@ public class FileCabinetContainer extends Container {
             HOTBAR_END = HOTBAR_START + 8;
 
     public FileCabinetContainer(InventoryPlayer inventoryPlayer, FileCabinetTE tileEntity) {
+        this.tileEntity = tileEntity;
         // Output slots
         outputSlots = new ArrayList<Slot>();
         for (int i = 1; i < 10; i++) {
@@ -40,7 +41,7 @@ public class FileCabinetContainer extends Container {
 
     @Override
     public boolean canInteractWith(EntityPlayer player) {
-        return true;
+        return tileEntity.isUseableByPlayer(player);
     }
 
     protected void bindPlayerInventory(InventoryPlayer inventoryPlayer) {

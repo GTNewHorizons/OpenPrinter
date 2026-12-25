@@ -10,8 +10,6 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraftforge.common.util.Constants;
 
-import pcl.openprinter.OpenPrinter;
-
 /**
  * @author Caitlyn
  *
@@ -25,6 +23,7 @@ public class FolderInventory implements IInventory {
 
     /** Defining your inventory size this way is handy */
     public static final int INV_SIZE = 9;
+    public static final int MAX_NAME_LENGTH = 203;
 
     /** Inventory's size must be same as number of slots you add to the Container class */
     private ItemStack[] inventory = new ItemStack[INV_SIZE];
@@ -167,8 +166,8 @@ public class FolderInventory implements IInventory {
      * @see net.minecraft.inventory.IInventory#isUseableByPlayer(net.minecraft.entity.player.EntityPlayer)
      */
     @Override
-    public boolean isUseableByPlayer(EntityPlayer p_70300_1_) {
-        return true;
+    public boolean isUseableByPlayer(EntityPlayer player) {
+        return player.getHeldItem() == invItem;
     }
 
     /*
@@ -242,7 +241,6 @@ public class FolderInventory implements IInventory {
     }
 
     public void setInventoryName(String string) {
-        OpenPrinter.logger.info(string);
         this.name = string;
         markDirty();
         // this.stack.setStackDisplayName(this.name);
