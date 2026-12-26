@@ -49,7 +49,7 @@ public class GuiFolderInventory extends GuiContainer {
         super.initGui();
         Keyboard.enableRepeatEvents(true);
         this.text = new GuiTextField(this.fontRendererObj, this.width / 2 - 68, this.height / 2 - 78, 137, 10);
-        text.setMaxStringLength(203);
+        text.setMaxStringLength(FolderInventory.MAX_NAME_LENGTH);
         text.setText("Name");
         String s = this.inventory.hasCustomInventoryName() ? this.inventory.getInventoryName()
                 : StatCollector.translateToLocal(this.inventory.getInventoryName());
